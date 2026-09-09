@@ -39,60 +39,84 @@
             background: #3f3f3f;
         }
 
-        /* Raycast Slash Background Effect */
-        .raycast-bg {
+        /* Sharp Raycast Background */
+        .raycast-bg-container {
             position: fixed;
             inset: 0;
             z-index: 0;
-            background-color: #050505;
+            background-color: #050505; /* Calmer, deep dark background */
             overflow: hidden;
             pointer-events: none;
         }
-        
-        .raycast-slash {
-            position: absolute;
-            top: -50%;
-            left: -50%;
-            width: 200%;
-            height: 200%;
-            background: repeating-linear-gradient(
-                -45deg,
-                transparent 0%,
-                transparent 10%,
-                rgba(255, 30, 80, 0.15) 10%,
-                rgba(255, 50, 90, 0.4) 15%,
-                rgba(0, 0, 0, 0.8) 16%,
-                transparent 18%
-            );
-            filter: blur(8px);
-            opacity: 0.8;
-            transform-origin: center;
-        }
 
-        .raycast-glow {
+        /* Minimalist, Elegant Atmospheric Background */
+        .fluid-stripes-wrapper {
             position: absolute;
-            top: 20%;
+            top: 50%;
             left: 50%;
-            width: 60vw;
-            height: 60vw;
-            transform: translate(-50%, -50%);
-            background: radial-gradient(circle, rgba(255, 50, 90, 0.15) 0%, transparent 70%);
-            filter: blur(60px);
+            width: 200vw;
+            height: 200vh;
+            transform: translate(-50%, -50%) rotate(-40deg);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            gap: 2vh;
+            filter: blur(60px); /* Reduced blur so the vibrant colors pop more */
+            opacity: 1; /* Maximize color intensity */
+            pointer-events: none;
         }
 
-        /* Noise Overlay for premium texture */
+        .fluid-stripe {
+            width: 250vw;
+            background-size: 200% 100%;
+            animation: flowWave 20s ease-in-out infinite alternate;
+        }
+
+        /* Fluid wave-like motion */
+        @keyframes flowWave {
+            0% { background-position: 0% 50%; transform: translateX(-3%) skewX(-2deg); }
+            100% { background-position: 100% 50%; transform: translateX(3%) skewX(2deg); }
+        }
+
+        /* Highly Vibrant Colorful Mesh Gradients */
+        .stripe-a { 
+            height: 20vh; 
+            /* Electric Violet to Neon Pink & Orange */
+            background: linear-gradient(90deg, transparent 5%, rgba(138, 43, 226, 0.8) 25%, rgba(255, 20, 147, 0.9) 50%, rgba(255, 140, 0, 0.8) 75%, transparent 95%); 
+            animation-delay: 0s; 
+        }
+        .stripe-b { 
+            height: 35vh; 
+            /* Deep Ocean Blue to Bright Cyan & Emerald */
+            background: linear-gradient(90deg, transparent 10%, rgba(0, 0, 255, 0.7) 30%, rgba(0, 255, 255, 0.9) 60%, rgba(0, 250, 154, 0.7) 85%, transparent 95%); 
+            animation-delay: -3s; 
+        }
+        .stripe-c { 
+            height: 15vh; 
+            /* Hot Crimson to Gold */
+            background: linear-gradient(90deg, transparent 15%, rgba(220, 20, 60, 0.8) 35%, rgba(255, 215, 0, 0.9) 65%, transparent 85%); 
+            animation-delay: -7s; 
+        }
+        .stripe-d { 
+            height: 30vh; 
+            /* Royal Purple to Neon Blue */
+            background: linear-gradient(90deg, transparent 5%, rgba(75, 0, 130, 0.8) 40%, rgba(30, 144, 255, 0.9) 70%, transparent 95%); 
+            animation-delay: -4s; 
+        }
+
         .noise-overlay {
             position: fixed;
             inset: 0;
             z-index: 1;
-            opacity: 0.03;
+            opacity: 0.05; /* Calmer noise */
             pointer-events: none;
-            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
         }
 
         /* Premium Glass Utilities */
         .glass-panel {
-            background: rgba(15, 15, 15, 0.7);
+            background: rgba(10, 10, 10, 0.7);
             backdrop-filter: blur(24px);
             -webkit-backdrop-filter: blur(24px);
             border: 1px solid rgba(255, 255, 255, 0.08);
@@ -100,17 +124,17 @@
         }
 
         .glass-card {
-            background: rgba(15, 15, 15, 0.5);
+            background: rgba(12, 12, 12, 0.6);
             backdrop-filter: blur(16px);
-            border: 1px solid rgba(255, 255, 255, 0.06);
+            border: 1px solid rgba(255, 255, 255, 0.05);
             transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
         }
 
         .glass-card:hover {
-            background: rgba(25, 25, 25, 0.8);
+            background: rgba(20, 20, 20, 0.8);
             border: 1px solid rgba(255, 50, 90, 0.3);
             transform: translateY(-2px);
-            box-shadow: 0 10px 30px -10px rgba(255, 50, 90, 0.1);
+            box-shadow: 0 10px 30px -10px rgba(255, 50, 90, 0.15);
         }
 
         /* Text Utilities */
@@ -133,20 +157,17 @@
         const { motion, AnimatePresence, useScroll, useTransform } = window.Motion;
 
         const cvLink = "https://drive.google.com/file/d/18_KUEYu-EROBhBy8cNGaeHZW7e_tDOQo/view?usp=drive_link";
+        const emailAddress = "rahularyajii2002@gmail.com";
+        const phoneNumber = "+918271661801";
 
         const DATA = {
             personal: {
                 name: "Rahul Arya",
                 role: "Economics × Data × Machine Learning × AI",
-                email: "rahularyajii2002@gmail.com",
-                phone: "+918271661801",
+                email: emailAddress,
+                phone: phoneNumber,
                 description: "Economics postgraduate working across machine learning, credit risk modelling, statistical modelling, analytics, and AI automation.",
             },
-            skills: [
-                "Python", "SQL", "Machine Learning", "Deep Learning", 
-                "Statistical Modeling", "Credit Risk Analysis", "Generative AI & LLMs", 
-                "Agentic AI", "NLP & Transformers", "Power BI", "AWS"
-            ],
             experience: [
                 {
                     id: 1,
@@ -240,26 +261,31 @@
         const ProfessionalAvatar = () => (
             <motion.div 
                 animate={{ y: [-1, 1, -1] }}
-                transition={{ duration: 4, repeat: Infinity, ease: "easeInOut" }}
-                className="relative flex items-center justify-center w-8 h-8"
+                transition={{ duration: 3, repeat: Infinity, ease: "easeInOut" }}
+                className="relative flex items-center justify-center w-9 h-9"
             >
-                <svg viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg" className="drop-shadow-[0_0_8px_rgba(255,50,90,0.4)]">
+                <svg viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg" className="drop-shadow-[0_0_12px_rgba(255,50,90,0.5)]">
                     {/* Sleek, dark geometric head structure */}
-                    <rect x="20" y="20" width="60" height="60" rx="16" fill="#0A0A0A" stroke="rgba(255,255,255,0.1)" strokeWidth="2"/>
-                    <rect x="20" y="20" width="60" height="60" rx="16" fill="url(#headGrad)" opacity="0.5"/>
+                    <rect x="22" y="22" width="56" height="56" rx="14" fill="#0A0A0A" stroke="rgba(255,255,255,0.15)" strokeWidth="2.5"/>
+                    <rect x="22" y="22" width="56" height="56" rx="14" fill="url(#headGrad)" opacity="0.6"/>
                     
                     {/* Premium Cyber/Tech Visor */}
-                    <rect x="15" y="45" width="70" height="18" rx="9" fill="#050505" />
-                    <rect x="18" y="48" width="64" height="12" rx="6" fill="url(#visorGrad)" />
+                    <rect x="18" y="46" width="64" height="16" rx="8" fill="#050505" stroke="rgba(255,255,255,0.05)" strokeWidth="1" />
+                    <rect x="22" y="49" width="56" height="10" rx="5" fill="url(#visorGrad)" />
                     
+                    {/* Glowing eye highlights inside visor */}
+                    <circle cx="34" cy="54" r="2.5" fill="#FFFFFF" opacity="0.9" />
+                    <circle cx="66" cy="54" r="2.5" fill="#FFFFFF" opacity="0.9" />
+
                     <defs>
-                        <linearGradient id="headGrad" x1="20" y1="20" x2="80" y2="80" gradientUnits="userSpaceOnUse">
-                            <stop stopColor="#333" stopOpacity="0.5" />
+                        <linearGradient id="headGrad" x1="22" y1="22" x2="78" y2="78" gradientUnits="userSpaceOnUse">
+                            <stop stopColor="#444" stopOpacity="0.4" />
                             <stop offset="1" stopColor="#000" stopOpacity="0" />
                         </linearGradient>
-                        <linearGradient id="visorGrad" x1="18" y1="48" x2="82" y2="60" gradientUnits="userSpaceOnUse">
+                        <linearGradient id="visorGrad" x1="22" y1="49" x2="78" y2="59" gradientUnits="userSpaceOnUse">
                             <stop stopColor="#FF1E50" />
-                            <stop offset="1" stopColor="#FF7A95" />
+                            <stop offset="0.5" stopColor="#FF7A95" />
+                            <stop offset="1" stopColor="#FF1E50" />
                         </linearGradient>
                     </defs>
                 </svg>
@@ -268,14 +294,34 @@
 
         const RaycastBackground = () => {
             const { scrollY } = useScroll();
-            const y1 = useTransform(scrollY, [0, 2000], [0, 100]);
-            const y2 = useTransform(scrollY, [0, 2000], [0, -50]);
+            const yOffset = useTransform(scrollY, [0, 2000], [0, -100]);
+            const [mousePos, setMousePos] = useState({ x: 0, y: 0 });
+
+            useEffect(() => {
+                const handleMouseMove = (e) => {
+                    // Shifting in response to the cursor's position (reduced intensity for minimalism)
+                    const x = (e.clientX / window.innerWidth - 0.5) * 40; 
+                    const y = (e.clientY / window.innerHeight - 0.5) * 40;
+                    setMousePos({ x, y });
+                };
+                window.addEventListener('mousemove', handleMouseMove);
+                return () => window.removeEventListener('mousemove', handleMouseMove);
+            }, []);
 
             return (
                 <>
-                    <div className="raycast-bg">
-                        <motion.div style={{ y: y1 }} className="raycast-slash"></motion.div>
-                        <motion.div style={{ y: y2 }} className="raycast-glow"></motion.div>
+                    <div className="raycast-bg-container">
+                        <motion.div 
+                            style={{ y: yOffset }}
+                            animate={{ x: mousePos.x, y: mousePos.y }}
+                            transition={{ type: "tween", ease: "easeOut", duration: 2 }}
+                            className="fluid-stripes-wrapper"
+                        >
+                            <div className="fluid-stripe stripe-a"></div>
+                            <div className="fluid-stripe stripe-b"></div>
+                            <div className="fluid-stripe stripe-c"></div>
+                            <div className="fluid-stripe stripe-d"></div>
+                        </motion.div>
                     </div>
                     <div className="noise-overlay"></div>
                 </>
@@ -296,12 +342,12 @@
                     initial={{ y: -100 }}
                     animate={{ y: 0 }}
                     transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
-                    className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 border-b ${scrolled ? 'glass-panel border-white/5 py-4' : 'bg-transparent border-transparent py-6'}`}
+                    className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 border-b ${scrolled ? 'glass-panel border-white/5 py-3' : 'bg-transparent border-transparent py-6'}`}
                 >
                     <div className="max-w-[1200px] mx-auto px-6 flex justify-between items-center">
-                        <div className="flex items-center gap-3 cursor-pointer" onClick={() => window.scrollTo({top:0, behavior:'smooth'})}>
+                        <div className="flex items-center gap-3 cursor-pointer group" onClick={() => window.scrollTo({top:0, behavior:'smooth'})}>
                             <ProfessionalAvatar />
-                            <span className="font-semibold text-sm tracking-wide text-gray-100">Rahul Arya</span>
+                            <span className="font-semibold text-sm tracking-wide text-gray-100 group-hover:text-white transition-colors">Rahul Arya</span>
                         </div>
                         
                         <div className="hidden md:flex items-center gap-8 text-sm font-medium text-gray-400">
@@ -318,8 +364,8 @@
                                 <span>Search</span>
                                 <span className="border border-gray-600 rounded px-1">⌘K</span>
                             </button>
-                            <a href={`mailto:${DATA.personal.email}`} className="text-sm font-medium text-white bg-white/10 hover:bg-white/20 px-4 py-2 rounded-lg border border-white/5 transition-all">
-                                Log in
+                            <a href={`mailto:${emailAddress}`} className="text-sm font-medium text-white bg-white/10 hover:bg-white/20 px-4 py-2 rounded-lg border border-white/10 transition-all">
+                                Get in touch
                             </a>
                         </div>
                     </div>
@@ -344,7 +390,7 @@
                             Rahul Arya.
                         </h1>
                         
-                        <p className="text-lg md:text-xl text-gray-400 max-w-2xl mx-auto mb-10 leading-relaxed">
+                        <p className="text-lg md:text-xl text-gray-300 max-w-2xl mx-auto mb-10 leading-relaxed font-light">
                             {DATA.personal.description} Fast, ergonomic and reliable.
                         </p>
 
@@ -358,7 +404,6 @@
                             </a>
                         </div>
 
-                        {/* Raycast floating product mockup */}
                         <motion.div 
                             initial={{ opacity: 0, y: 40 }}
                             animate={{ opacity: 1, y: 0 }}
@@ -372,7 +417,7 @@
                                 <span className="text-gray-400 font-mono text-sm">Search Rahul's portfolio...</span>
                             </div>
                             <div className="p-2 space-y-1 bg-black/20">
-                                {['Projects', 'Experience', 'Skills', 'Education'].map((item, i) => (
+                                {['Projects', 'Experience', 'Education'].map((item, i) => (
                                     <div key={item} className="px-3 py-2.5 text-gray-300 rounded-lg hover:bg-white/10 transition-colors flex items-center gap-3 text-sm font-medium">
                                         <div className="w-6 h-6 rounded flex items-center justify-center bg-white/5 border border-white/10 text-xs">
                                             {item.charAt(0)}
@@ -570,14 +615,14 @@
                         
                         <div className="flex flex-col sm:flex-row justify-center items-center gap-6 mb-24">
                             {/* Flawless Mailto Button */}
-                            <a href={`mailto:${DATA.personal.email}`} className="glass-card w-full sm:w-auto px-8 py-5 rounded-xl text-white font-medium hover:bg-white/10 transition-all flex items-center justify-center gap-4 text-lg">
+                            <a href={`mailto:${emailAddress}`} className="glass-card w-full sm:w-auto px-8 py-5 rounded-xl text-white font-medium hover:bg-white/10 transition-all flex items-center justify-center gap-4 text-lg">
                                 <div className="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center">
                                     <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path></svg>
                                 </div>
                                 <span>Email Me</span>
                             </a>
                             {/* Flawless Tel Button */}
-                            <a href={`tel:${DATA.personal.phone.replace(/[^0-9+]/g, '')}`} className="glass-card w-full sm:w-auto px-8 py-5 rounded-xl text-white font-medium hover:bg-white/10 transition-all flex items-center justify-center gap-4 text-lg">
+                            <a href={`tel:${phoneNumber.replace(/[^0-9+]/g, '')}`} className="glass-card w-full sm:w-auto px-8 py-5 rounded-xl text-white font-medium hover:bg-white/10 transition-all flex items-center justify-center gap-4 text-lg">
                                 <div className="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center">
                                     <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"></path></svg>
                                 </div>
@@ -587,7 +632,7 @@
                     </motion.div>
 
                     <footer className="mt-20 pt-8 border-t border-white/5 text-gray-500 text-sm flex flex-col md:flex-row justify-between items-center max-w-[1200px] mx-auto">
-                        <div className="mb-4 md:mb-0 flex items-center gap-2">
+                        <div className="mb-4 md:mb-0 flex items-center gap-3">
                             <ProfessionalAvatar />
                             <span>© 2026 Rahul Arya. All rights reserved.</span>
                         </div>
@@ -621,8 +666,8 @@
 
             const actions = [
                 { id: 'cv', icon: '📄', label: 'Download CV', action: () => window.open(cvLink, '_blank') },
-                { id: 'email', icon: '✉️', label: 'Send Email', action: () => window.location.href = `mailto:${DATA.personal.email}` },
-                { id: 'phone', icon: '📞', label: 'Call Phone', action: () => window.location.href = `tel:${DATA.personal.phone}` },
+                { id: 'email', icon: '✉️', label: 'Send Email', action: () => window.location.href = `mailto:${emailAddress}` },
+                { id: 'phone', icon: '📞', label: 'Call Phone', action: () => window.location.href = `tel:${phoneNumber}` },
                 { id: 'projects', icon: '💻', label: 'View Projects', action: () => { document.getElementById('projects').scrollIntoView({ behavior: 'smooth' }); onClose(); } },
                 { id: 'experience', icon: '🏢', label: 'View Experience', action: () => { document.getElementById('experience').scrollIntoView({ behavior: 'smooth' }); onClose(); } },
             ];
