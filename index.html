@@ -44,7 +44,7 @@
             position: fixed;
             inset: 0;
             z-index: 0;
-            background-color: #050505; /* Calmer, deep dark background */
+            background-color: #030001; /* Extremely dark base */
             overflow: hidden;
             pointer-events: none;
         }
@@ -54,62 +54,68 @@
             position: absolute;
             top: 50%;
             left: 50%;
-            width: 200vw;
-            height: 200vh;
-            transform: translate(-50%, -50%) rotate(-40deg);
+            width: 300vw;
+            height: 350vh;
+            transform: translate(-50%, -50%) rotate(-45deg);
             display: flex;
             flex-direction: column;
             justify-content: center;
             align-items: center;
-            gap: 2vh;
-            filter: blur(60px); /* Reduced blur so the vibrant colors pop more */
-            opacity: 1; /* Maximize color intensity */
+            gap: 0; 
+            filter: blur(18px) brightness(0.35); /* Dropped brightness significantly for ultra-dark aesthetic */
+            opacity: 1;
             pointer-events: none;
         }
 
         .fluid-stripe {
-            width: 250vw;
-            background-size: 200% 100%;
-            animation: flowWave 20s ease-in-out infinite alternate;
+            width: 300vw;
+            background-size: 150% 150%;
+            animation: flowWave 15s ease-in-out infinite alternate;
         }
 
         /* Fluid wave-like motion */
         @keyframes flowWave {
-            0% { background-position: 0% 50%; transform: translateX(-3%) skewX(-2deg); }
-            100% { background-position: 100% 50%; transform: translateX(3%) skewX(2deg); }
+            0% { transform: translateX(-2%) scale(1.05); }
+            100% { transform: translateX(2%) scale(1); }
         }
 
-        /* Highly Vibrant Colorful Mesh Gradients */
         .stripe-a { 
-            height: 20vh; 
-            /* Electric Violet to Neon Pink & Orange */
-            background: linear-gradient(90deg, transparent 5%, rgba(138, 43, 226, 0.8) 25%, rgba(255, 20, 147, 0.9) 50%, rgba(255, 140, 0, 0.8) 75%, transparent 95%); 
-            animation-delay: 0s; 
+            height: 120vh; 
+            /* Very deep crimson to pitch black */
+            background: linear-gradient(180deg, #66182a 0%, #40000d 75%, #050001 100%); 
         }
         .stripe-b { 
-            height: 35vh; 
-            /* Deep Ocean Blue to Bright Cyan & Emerald */
-            background: linear-gradient(90deg, transparent 10%, rgba(0, 0, 255, 0.7) 30%, rgba(0, 255, 255, 0.9) 60%, rgba(0, 250, 154, 0.7) 85%, transparent 95%); 
-            animation-delay: -3s; 
+            height: 140vh; 
+            /* Very dark rose to obsidian */
+            background: linear-gradient(180deg, #7a2a3c 0%, #4a0010 65%, #0a0002 100%); 
         }
         .stripe-c { 
-            height: 15vh; 
-            /* Hot Crimson to Gold */
-            background: linear-gradient(90deg, transparent 15%, rgba(220, 20, 60, 0.8) 35%, rgba(255, 215, 0, 0.9) 65%, transparent 85%); 
-            animation-delay: -7s; 
+            height: 140vh; 
+            /* Deep blood red transitioning to midnight navy */
+            background: linear-gradient(180deg, #5c1425 0%, #3d000e 35%, #040233 80%, #010005 100%); 
         }
         .stripe-d { 
-            height: 30vh; 
-            /* Royal Purple to Neon Blue */
-            background: linear-gradient(90deg, transparent 5%, rgba(75, 0, 130, 0.8) 40%, rgba(30, 144, 255, 0.9) 70%, transparent 95%); 
-            animation-delay: -4s; 
+            display: none; 
+        }
+
+        /* Ambient blue glow overlay for the bottom right corner */
+        .blue-ambient-glow {
+            position: absolute;
+            bottom: -20vh;
+            right: -10vw;
+            width: 80vw;
+            height: 80vh;
+            background: radial-gradient(circle, rgba(5, 2, 50, 0.4) 0%, rgba(2, 1, 20, 0.2) 60%, transparent 80%);
+            filter: blur(60px);
+            mix-blend-mode: screen;
+            pointer-events: none;
         }
 
         .noise-overlay {
             position: fixed;
             inset: 0;
             z-index: 1;
-            opacity: 0.05; /* Calmer noise */
+            opacity: 0.08; 
             pointer-events: none;
             background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
         }
@@ -299,9 +305,8 @@
 
             useEffect(() => {
                 const handleMouseMove = (e) => {
-                    // Shifting in response to the cursor's position (reduced intensity for minimalism)
-                    const x = (e.clientX / window.innerWidth - 0.5) * 40; 
-                    const y = (e.clientY / window.innerHeight - 0.5) * 40;
+                    const x = (e.clientX / window.innerWidth - 0.5) * 30; 
+                    const y = (e.clientY / window.innerHeight - 0.5) * 30;
                     setMousePos({ x, y });
                 };
                 window.addEventListener('mousemove', handleMouseMove);
@@ -320,8 +325,8 @@
                             <div className="fluid-stripe stripe-a"></div>
                             <div className="fluid-stripe stripe-b"></div>
                             <div className="fluid-stripe stripe-c"></div>
-                            <div className="fluid-stripe stripe-d"></div>
                         </motion.div>
+                        <div className="blue-ambient-glow"></div>
                     </div>
                     <div className="noise-overlay"></div>
                 </>
