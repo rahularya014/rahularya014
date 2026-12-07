@@ -1,69 +1,36 @@
-<!-- Header Section -->
-<h1 align="center">Hi 👋, I'm Rahul Arya</h1>
-<h3 align="center">
-  📍 Economics | 📊 ML & AI Enthusiast | 📈 Data Analyst & Consultant | 🧠 Economist & Researcher
-</h3>
+# Hi 👋, I'm Rahul Arya
 
-<p align="center">
-  🚀 Turning economic intuition into data-driven solutions.<br>
-  📚 Master's in <strong>Economics</strong> @ Delhi School of Economics<br>
-  🎓 Bachelor's in Economics (Hons) @ University of Delhi
-</p>
+**Consultant II at EXL · Data Science & AI · M.A. Economics, Delhi School of Economics**
 
----
+I build predictive models and automate analytical workflows at EXL. My background in economics shapes the questions I bring to data science: Which borrowers show signs of credit risk? What makes a customer click an offer? How does income vary across farming households?
 
-## 💼 Internships & Experience
+[Explore my portfolio](https://rahularya014.github.io/rahularya014/) · [LinkedIn](https://www.linkedin.com/in/rahul-arya-034214221) · [Email me](mailto:rahularyajii2002@gmail.com)
 
-| Role                          | Organization             | Description                                                                 |
-|------------------------------|--------------------------|-----------------------------------------------------------------------------|
-| 🏦 **Credit Risk Modeling Intern** | Central Bank of India     | Developed predictive risk models, conducted borrower-level data analysis, and contributed to credit scoring systems. |
-| 📊 **Product & Marketing Intern** | BeyondRiffs               | Led market research, performed consumer analytics, and contributed to product decision-making pipelines. |
+## 💼 Experience
 
----
+| Role | Organisation | Work |
+| --- | --- | --- |
+| **Consultant II** | **EXL** | Build predictive models and develop AI automations for insurance analytics. |
+| **Credit Risk Modelling Intern** | **Central Bank of India** | Analysed borrower data and compared decision trees, Random Forest and XGBoost for classifying customers into four credit-risk groups. |
+| **Product & Marketing Intern** | **BeyondRiffs** | Led market research and analysed consumer behaviour to inform product and marketing decisions. |
 
-## 🚀 Featured Projects
+## 🚀 Selected projects
 
-- 💳 **Credit Risk Modeling**  
-  Built logistic regression and XGBoost models to predict default probabilities using real banking data.
+| Project | What I built |
+| --- | --- |
+| **Credit Card Fraud Detection** | Trained an autoencoder to flag unusual payments using reconstruction error. Evaluated it on a dataset of **227K+ transactions**, achieving **ROC-AUC ≈ 0.96**. |
+| **[Offer Engagement Forecasting](https://rahularya014.github.io/Predictive-Modeling-for-Customer-Engagement-with-Offers-using-AMEX-Data-/)** | Engineered **400+ features** from customer activity, transactions and offer history for the Amex Campus Challenge. The model achieved **AUC ≈ 0.82** and **78% precision**. |
+| **Personalised Offer Ranking** | Used XGBoost Learning-to-Rank to order offers by relevance and evaluated the top five recommendations with **NDCG@5**. |
+| **[Farmer Income Prediction](https://rahularya014.github.io/Farmer-income-Demo/)** | Combined XGBoost and LightGBM to estimate farmer income using **48K+ records**. The ensemble achieved **R² = 0.7513**. |
+| **AI-Powered Supply Chain Analytics** | Built an event-driven workflow that processes incoming messages with **n8n**, stores records in **PostgreSQL** and uses **Quadratic AI** to generate SQL queries for operational KPIs. |
 
-- 🏷️ **Personalized Offer Ranking**  
-  Implemented XGBoost Learning-to-Rank models evaluated with NDCG@5 to optimize targeted offers.
+## 🎓 Education
 
-- 🌾 **Farmer Income Prediction**  
-  Developed a regression model incorporating soil, water access, crop type, and regional climate.
+- **M.A. Economics** — Delhi School of Economics, University of Delhi · 2024–2026
+- **B.A. (Hons.) Economics** — Satyawati College, University of Delhi · 2020–2023
 
-- 🤖 **AI-Powered Data Analytics (End-to-End)**  
-  Used tools like N8N and Quadratic to automate data ingestion, analysis, and dashboarding for supply chain optimization.
+## 🛠️ Skills & tools
 
----
-
-## 🧠 Skills & Tools
-
-<p align="center">
-  <img src="https://img.shields.io/badge/Python-3776AB?style=for-the-badge&logo=python&logoColor=white"/>
-  <img src="https://img.shields.io/badge/Pandas-150458?style=for-the-badge&logo=pandas&logoColor=white"/>
-  <img src="https://img.shields.io/badge/NumPy-013243?style=for-the-badge&logo=numpy&logoColor=white"/>
-  <img src="https://img.shields.io/badge/Scikit--Learn-F7931E?style=for-the-badge&logo=scikit-learn&logoColor=white"/>
-  <img src="https://img.shields.io/badge/XGBoost-EC0000?style=for-the-badge&logo=xgboost&logoColor=white"/>
-  <img src="https://img.shields.io/badge/Dask-111111?style=for-the-badge&logo=python&logoColor=white"/>
-  <img src="https://img.shields.io/badge/SQL-003B57?style=for-the-badge&logo=sqlite&logoColor=white"/>
-  <img src="https://img.shields.io/badge/Google_Colab-F9AB00?style=for-the-badge&logo=google-colab&logoColor=white"/>
-  <img src="https://img.shields.io/badge/Spyder-FF0000?style=for-the-badge&logo=spyder-ide&logoColor=white"/>
-  <img src="https://img.shields.io/badge/PyCharm-000000?style=for-the-badge&logo=pycharm&logoColor=white"/>
-</p>
-
----
-
-## 📫 Connect With Me
-
-<p align="center">
-  📧 <strong>Email:</strong> <a href="mailto:rahularyajii2002@email.com">rahularyajii2002@email.com</a><br>
-  🔗 <strong>LinkedIn:</strong> <a href="https://www.linkedin.com/in/rahul-arya-034214221">rahul-arya</a><br>
-  🌐 <strong>GitHub Portfolio:</strong> <a href="https://github.com/rahularya014">github.com/rahularya014</a>
-</p>
-
----
-
-## 🧭 Quote
-
-<p align="center"><em>"Blending economics, data, and AI to guide better decisions."</em></p>
+- **Data analysis:** Python, SQL, pandas, NumPy, PySpark, Dask and Excel
+- **Modelling:** scikit-learn, XGBoost, LightGBM, CatBoost and statistical modelling
+- **Visualisation & automation:** Power BI, n8n, PostgreSQL and Quadratic AI
